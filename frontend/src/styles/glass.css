@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background: 
+      radial-gradient(circle at 30% 30%, rgba(139,92,246,0.6), transparent 40%),
+      radial-gradient(circle at 70% 70%, rgba(59,130,246,0.4), transparent 40%),
+      linear-gradient(to bottom right, #0f172a, #1e1b4b);
+    background-attachment: fixed;
+    color: #ffffff;
+    font-family: 'Inter', 'SF Pro Display', sans-serif;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow:
+      0 8px 32px rgba(0,0,0,0.3),
+      inset 0 1px rgba(255,255,255,0.1);
+    border-radius: 20px;
+  }
+
+  .glass-panel {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px rgba(255,255,255,0.1);
+    border-radius: 1.25rem;
+  }
+  
+  .glass-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px rgba(255,255,255,0.1);
+    border-radius: 20px;
+  }
+
+  .glass-input {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px rgba(255,255,255,0.1);
+    border-radius: 1.5rem;
+    transition: all 0.3s ease;
+  }
+
+  .glass-input:focus-within {
+    border: 1px solid rgba(168,85,247,0.6);
+    box-shadow: 0 0 20px rgba(168,85,247,0.4), inset 0 1px rgba(255,255,255,0.1);
+  }
+
+  .glass-button-glow {
+    background: linear-gradient(135deg, #a855f7, #6366f1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+  }
+  
+  .glass-button-glow:hover {
+    box-shadow: 0 0 15px rgba(168,85,247,0.6);
+    transform: scale(1.05);
+  }
+
+  .glass-pill {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px rgba(255,255,255,0.1);
+    border-radius: 9999px;
+    transition: all 0.3s ease;
+  }
+  
+  .glass-pill:hover, .glass-pill.active {
+    background: linear-gradient(135deg, #a855f7, #6366f1);
+    border-color: rgba(168, 85, 247, 0.6);
+  }
+
+  .text-primary {
+    color: #ffffff;
+  }
+  .text-secondary {
+    color: rgba(255,255,255,0.7);
+  }
+}
