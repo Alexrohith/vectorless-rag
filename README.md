@@ -1,242 +1,166 @@
-Vectorless-RAG
-A Hybrid Retrieval-Augmented Generation System Using BM25 + PostgreSQL Full-Text Search + Local LLMs
+# Vectorless-RAG
 
+A full-stack Retrieval-Augmented Generation (RAG) system that combines PostgreSQL Full-Text Search, BM25 ranking, and a local Large Language Model (Ollama) to provide accurate, context-aware answers from PDF documents.
 
+---
 
+## Overview
 
+Vectorless-RAG is designed to demonstrate that effective Retrieval-Augmented Generation can be built using traditional information retrieval techniques instead of relying solely on vector embeddings.
 
+The application allows users to upload PDF documents, retrieve relevant information using hybrid search, and generate grounded responses with source attribution.
 
+---
 
+## Features
 
+- Upload and process PDF documents
+- Automatic text extraction and chunking
+- PostgreSQL Full-Text Search (FTS)
+- BM25 keyword ranking
+- Hybrid retrieval pipeline
+- Local LLM integration using Ollama
+- Source-based answer generation
+- Modern React frontend
+- FastAPI backend
+- Docker support
+- Evaluation framework for retrieval comparison
 
+---
 
+## Tech Stack
 
+### Frontend
+- React 19
+- Vite
+- Tailwind CSS
+- Framer Motion
+- Axios
 
-Overview
+### Backend
+- FastAPI
+- SQLAlchemy
+- PostgreSQL
+- pdfplumber
+- rank-bm25
+- Ollama
 
-Vectorless-RAG is a full-stack Retrieval-Augmented Generation (RAG) system that retrieves information from PDF documents using traditional Information Retrieval techniques instead of relying solely on vector embeddings.
+### Tools
+- Docker Compose
+- Uvicorn
 
-The project combines
+---
 
-PostgreSQL Full-Text Search
-BM25 Ranking
-Hybrid Retrieval
-Local LLM (Ollama)
+## Project Structure
 
-to generate grounded answers with complete source attribution while minimizing hallucinations.
-
-Unlike embedding-only RAG pipelines, this system demonstrates that classical information retrieval techniques can provide highly accurate retrieval with lower computational cost.
-
-Features
-Upload PDF documents
-Automatic text extraction
-Intelligent document chunking
-PostgreSQL Full Text Search
-BM25 Ranking
-Hybrid Retrieval Pipeline
-Local LLM using Ollama
-Source Attribution
-Modern Glassmorphism UI
-Evaluation Framework
-Docker Support
-Demo
-
-Add screenshots here
-
-Home Page
-
-Upload Documents
-
-Chat Interface
-
-Retrieved Sources
-
-Comparison Results
-Architecture
-                +----------------------+
-                |      React UI        |
-                +----------+-----------+
-                           |
-                    REST API (Axios)
-                           |
-                +----------v-----------+
-                |      FastAPI         |
-                +----------+-----------+
-                           |
-        +------------------+------------------+
-        |                                     |
- PDF Upload                           User Query
-        |                                     |
-        v                                     v
- Text Extraction                      Hybrid Retrieval
-(pdfplumber)                   +-------------------------+
-                               | PostgreSQL FTS          |
-                               | BM25 Ranking            |
-                               | Hybrid Scoring          |
-                               +-------------------------+
-                                              |
-                                              v
-                                    Context Builder
-                                              |
-                                              v
-                                      Ollama LLM
-                                              |
-                                              v
-                                       Final Response
-Project Structure
-vectorless-rag
+```
+vectorless-rag/
 │
-├── backend
-│   ├── app
-│   │   ├── api
-│   │   ├── services
-│   │   ├── db
-│   │   ├── models
-│   │   ├── schemas
-│   │   └── core
-│   │
-│   ├── evaluation
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── db/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   └── services/
+│   ├── evaluation/
 │   └── requirements.txt
 │
-├── frontend
-│   ├── src
-│   │   ├── components
-│   │   ├── pages
-│   │   ├── hooks
-│   │   └── services
-│   │
+├── frontend/
+│   ├── src/
+│   ├── public/
 │   └── package.json
 │
 ├── docker-compose.yml
 └── README.md
-Tech Stack
-Category	Technology
-Frontend	React 19, Vite
-Backend	FastAPI
-Database	PostgreSQL
-Search Engine	PostgreSQL FTS
-Ranking	BM25
-LLM	Ollama
-PDF Processing	pdfplumber
-ORM	SQLAlchemy
-Deployment	Docker Compose
-Retrieval Pipeline
-PDF
- │
- ▼
-Extract Text
- │
- ▼
-Clean Text
- │
- ▼
-Chunking
- │
- ▼
-Store in PostgreSQL
- │
- ▼
-User Query
- │
- ├──────────────► Full Text Search
- │
- ├──────────────► BM25
- │
- ▼
-Hybrid Ranking
- │
- ▼
-Top-k Chunks
- │
- ▼
-Context Builder
- │
- ▼
-Ollama
- │
- ▼
-Generated Answer
-Installation
+```
 
-Clone the repository
+---
 
+## How It Works
+
+1. Upload a PDF document.
+2. Extract and clean the document text.
+3. Split the text into searchable chunks.
+4. Store the chunks in PostgreSQL.
+5. Perform Full-Text Search and BM25 retrieval.
+6. Rank the retrieved chunks.
+7. Build context from the top results.
+8. Generate an answer using Ollama.
+9. Return the answer along with its source documents.
+
+---
+
+## Installation
+
+### Clone the repository
+
+```bash
 git clone https://github.com/Alexrohith/vectorless-rag.git
 
 cd vectorless-rag
+```
 
-Backend
+### Backend
 
+```bash
 cd backend
 
 python -m venv venv
 
-source venv/bin/activate
-
-Windows
-
+# Windows
 venv\Scripts\activate
-
-Install dependencies
 
 pip install -r requirements.txt
 
-Run backend
-
 uvicorn app.main:app --reload
+```
 
-Frontend
+### Frontend
 
+```bash
 cd frontend
 
 npm install
 
 npm run dev
-Docker
+```
+
+---
+
+## Docker
+
+Run the entire application using Docker Compose.
+
+```bash
 docker compose up --build
-API Endpoints
-Method	Endpoint	Description
-POST	/upload	Upload PDF
-POST	/query	Ask questions
-POST	/compare	Compare retrieval methods
-Evaluation
+```
 
-The repository contains an evaluation module to benchmark retrieval quality using different retrieval strategies.
+---
 
-Metrics include
+## API Endpoints
 
-Retrieval Accuracy
-Ranking Quality
-Context Relevance
-Response Groundedness
-Future Improvements
-FAISS Integration
-Hybrid Dense + Sparse Retrieval
-Cross Encoder Re-ranking
-Multi-document QA
-Streaming Responses
-Multi-modal Retrieval
-User Authentication
-Contributors
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| POST | `/upload` | Upload PDF documents |
+| POST | `/query` | Ask questions about uploaded documents |
+| POST | `/compare` | Compare retrieval strategies |
 
-Alex Rohith
+---
 
-AI & Data Science Student
+## Future Improvements
 
-St. Joseph's Institute of Technology
+- Dense vector retrieval
+- Hybrid sparse + dense search
+- Cross-encoder reranking
+- Multi-document reasoning
+- Authentication
+- Streaming responses
+- Cloud deployment
 
-License
 
-MIT License
 
-⭐ My recommendation
+## License
 
-Since this is going to be your first flagship GitHub project, I'd make it look like a polished open-source repository. Add:
-
-A professional banner image at the top (e.g., "Vectorless-RAG" with a retrieval pipeline illustration).
-Architecture and retrieval pipeline diagrams.
-Screenshots of the UI (Upload page, Chat page, Source viewer, Compare page).
-GIFs showing document upload and question answering.
-A "Why Vectorless-RAG?" section comparing it with embedding-based RAG systems.
-GitHub badges (stars, license, Python, React, FastAPI, PostgreSQL, Docker).
-
-A polished README like this can make a much stronger impression during project reviews and AI engineering interviews.
+This project is intended for educational and research purposes.
